@@ -358,7 +358,11 @@ export class Quran implements INodeType {
 			const qs: IDataObject = { mushaf };
 			const tafsirs = toList(this.getNodeParameter('tafsirs', i, []));
 			const translations = toList(this.getNodeParameter('translations', i, []));
-			const recitation = Number(this.getNodeParameter('recitation', i, 0, { extractValue: true }));
+			// n8n cannot read a resource locator that the operation does not show.
+			const recitation =
+				operation === 'getPost'
+					? 0
+					: Number(this.getNodeParameter('recitation', i, 0, { extractValue: true }));
 			if (tafsirs) {
 				qs.tafsirs = tafsirs;
 			}
