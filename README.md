@@ -2,6 +2,8 @@
 
 The Quran in your n8n workflows: text, tafsir, translations, recitations, radio and mushaf images. It also checks that a Quran quote is exact before you publish it. Free, with no API key.
 
+[npm](https://www.npmjs.com/package/@quran.ws/n8n-nodes-quran) · [Examples](examples) · [Changelog](CHANGELOG.md)
+
 <img src="https://png.quran.ws/api/v1/image/112/1-4.png?layout=fit&aspect=square&width=1080&background=%23ffffff" width="420" alt="Surah Al-Ikhlas, in the script of the printed Madinah mushaf">
 
 The content comes from published sources through APIs. No language model writes it.
