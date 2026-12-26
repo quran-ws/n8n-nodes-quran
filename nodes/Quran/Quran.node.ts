@@ -403,7 +403,11 @@ export class Quran implements INodeType {
 			if (operation === 'getPost') {
 				return [
 					{
-						json: { key: String(qs.keys), text: writePost(ayahs, options.link), ayahs },
+						json: {
+							key: String(qs.keys),
+							text: writePost(ayahs, options.link),
+							ayahs: ayahs.map(simplifyAyah),
+						},
 						pairedItem: { item: i },
 					},
 				];
