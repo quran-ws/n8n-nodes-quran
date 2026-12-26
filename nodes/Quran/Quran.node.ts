@@ -10,7 +10,7 @@ import type {
 } from 'n8n-workflow';
 import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 import { getClipUrl, getFile, getJson, toNodeError } from './http';
-import { isArabic, matchAyah, parseRange, toList } from './quran';
+import { isArabic, matchAyah, parseRange, toList, foldName } from './quran';
 import { describeAyahs, simplifyAyah, writePost } from './ayahs';
 import { properties } from './properties';
 import type { Answer, AudioRecitation, Ayah, Book, Recitation, Surah, SurahAudio } from './types';
@@ -57,11 +57,11 @@ interface ListRow {
 }
 
 function searchList(list: ListRow[], filter = ''): INodeListSearchResult {
-	const words = filter.toLowerCase().split(/\s+/).filter(Boolean);
+	const words = filter.split(/\s+/).map(foldName).filter(Boolean);
 	const results = list
 		.map(({ names, search, value }) => ({ name: names.filter(Boolean).join(' · '), search, value }))
 		.filter(({ name, search }) => {
-			const text = `${name} ${search ?? ''}`.toLowerCase();
+			const text = foldName(`${name} ${search ?? ''}`);
 			return words.every((word) => text.includes(word));
 		})
 		.map(({ name, value }) => ({ name, value }))
