@@ -149,3 +149,8 @@ test('a reciter is found with the common spellings of the name', () => {
 	}
 	assert.ok(!foldName('Mishary Alafasi').includes(foldName('husary')));
 });
+
+test('the package name has no dot: n8n takes the text before the first dot as the package', () => {
+	const { name } = require('../package.json');
+	assert.equal(`${name}.quran`.split('.')[0], name);
+});

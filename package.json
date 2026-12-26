@@ -1,6 +1,6 @@
 {
-	"name": "@quran.ws/n8n-nodes-quran",
-	"version": "0.1.0",
+	"name": "@quran-ws/n8n-nodes-quran",
+	"version": "0.1.1",
 	"description": "The Quran in n8n: text in 7 riwayahs, tafsir, translations, recitations, radio, mushaf images, and a check of Quran quotes before you publish. No API key.",
 	"license": "MIT",
 	"homepage": "https://github.com/quran-ws/n8n-nodes-quran#readme",
