@@ -1,0 +1,195 @@
+{
+  "name": "Daily ayah with standard nodes",
+  "nodes": [
+    {
+      "id": "748e580f-d7bb-5733-932c-6603b1c52e38",
+      "name": "Every day at 7",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c0cb5a55-b517-5fff-aee8-e4bdba642cf7",
+      "name": "Choose the ayah",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// The ayahs of your posts, in the order you want. Choose them yourself: an ayah\n// on its own must be clear without the ayahs around it.\nconst ayahs = ['2:152', '2:186', '13:28', '14:7', '39:53', '20:114', '2:286', '2:255'];\n\nconst day = Math.floor($now.startOf('day').plus({ minutes: $now.offset }).toMillis() / 86400000);\nconst key = ayahs[day % ayahs.length];\nconst [surah, ayah] = key.split(':');\nreturn [{ json: { key, surah, ayah } }];"
+      }
+    },
+    {
+      "id": "e33c904e-873c-56d6-bd6d-9140dc2f4789",
+      "name": "Get the ayah",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "url": "=https://api.quranpedia.net/v2/ayahs/{{ $json.key }}?tafsirs=2003&recitation=38",
+        "options": {}
+      }
+    },
+    {
+      "id": "03325d27-b71c-53bf-ba49-88b518ab0c5d",
+      "name": "Get the surah",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "url": "=https://api.quranpedia.net/v2/surahs/{{ $('Choose the ayah').first().json.surah }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "11bee983-3061-58f8-b94f-46bbc2c85f47",
+      "name": "Write the post",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// The text of the ayah goes into the post as the API gives it. Do not change it here.\nconst { data: ayah, meta } = $('Get the ayah').first().json;\nconst surah = $('Get the surah').first().json.data;\nconst tafsir = ayah.tafsirs[0];\nconst book = meta.tafsirs.find(({ id }) => id === tafsir.id);\n\nconst text = [\n  `﴿${ayah.text}﴾`,\n  `[${surah.name_ar}: ${ayah.ayah.toLocaleString('ar-EG')}]`,\n  '',\n  `${book.name_ar}:`,\n  tafsir.text,\n].join('\\n');\n\nreturn [{ json: { key: ayah.key, text, audio: ayah.audio.url, reciter: meta.recitation.reciter_ar } }];"
+      }
+    },
+    {
+      "id": "4e31e032-dc08-5904-b40b-afbbcdd6d259",
+      "name": "Get the image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "url": "=https://png.quran.ws/api/v1/image/{{ $('Choose the ayah').first().json.surah }}/{{ $('Choose the ayah').first().json.ayah }}.png?layout=fit&aspect=square&width=1080&background=%23ffffff",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "29f1c6be-3bc9-5b1c-bc9d-40b7f3a5e244",
+      "name": "Publish here",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "8f267592-52ff-58a4-8967-b48346dd9b96",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1240,
+        -260
+      ],
+      "parameters": {
+        "width": 300,
+        "height": 200,
+        "content": "## Publish\nReplace **Publish here** with Telegram, Slack, email or any other node.\n- Text: `{{ $('Write the post').item.json.text }}`\n- Audio: `{{ $('Write the post').item.json.audio }}`\n- Image: the binary field `data`"
+      }
+    }
+  ],
+  "connections": {
+    "Every day at 7": {
+      "main": [
+        [
+          {
+            "node": "Choose the ayah",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose the ayah": {
+      "main": [
+        [
+          {
+            "node": "Get the ayah",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the ayah": {
+      "main": [
+        [
+          {
+            "node": "Get the surah",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the surah": {
+      "main": [
+        [
+          {
+            "node": "Write the post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the post": {
+      "main": [
+        [
+          {
+            "node": "Get the image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the image": {
+      "main": [
+        [
+          {
+            "node": "Publish here",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

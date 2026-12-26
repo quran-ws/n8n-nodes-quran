@@ -1,0 +1,320 @@
+{
+  "name": "Daily ayah: image, tafsir and recitation to Telegram",
+  "nodes": [
+    {
+      "id": "672768af-7981-5ba4-a0d3-796a372358e3",
+      "name": "Every day at 7",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "74a61496-07dc-5558-b5e2-cd86c0089b72",
+      "name": "Choose the ayah",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// The ayahs of your posts, in the order you want. Choose them yourself: an ayah\n// on its own must be clear without the ayahs around it.\nconst ayahs = ['2:152', '2:186', '13:28', '14:7', '39:53', '65:2-3', '94:5-6', '112:1-4'];\n\nconst day = Math.floor($now.startOf('day').plus({ minutes: $now.offset }).toMillis() / 86400000);\nreturn [{ json: { ayahs: ayahs[day % ayahs.length] } }];"
+      }
+    },
+    {
+      "id": "3fabd617-054c-5d24-8af5-05a9f6f84708",
+      "name": "Write the post",
+      "type": "@quran.ws/n8n-nodes-quran.quran",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "resource": "ayah",
+        "operation": "getPost",
+        "ayahs": "={{ $json.ayahs }}",
+        "tafsirs": [
+          "2003"
+        ],
+        "translations": [],
+        "recitation": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "3ba45c8f-e69e-5e8e-9d9f-24001bd2a777",
+      "name": "Verify the quote",
+      "type": "@quran.ws/n8n-nodes-quran.quran",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "resource": "ayah",
+        "operation": "verify",
+        "ayahs": "={{ $json.key }}",
+        "text": "={{ $json.text }}"
+      }
+    },
+    {
+      "id": "2569a06f-1146-5075-98e6-fed739b28366",
+      "name": "Is it exact?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "verified",
+              "leftValue": "={{ $json.verified }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "15745e74-6c08-56b7-b261-feb29fcd0590",
+      "name": "Get the image",
+      "type": "@quran.ws/n8n-nodes-quran.quran",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        -100
+      ],
+      "parameters": {
+        "resource": "image",
+        "operation": "get",
+        "ayahs": "={{ $json.key }}",
+        "layout": "fit",
+        "aspect": "square",
+        "imageOptions": {}
+      }
+    },
+    {
+      "id": "2be32da0-e297-5589-bc51-5b09cc87fede",
+      "name": "Get the audio",
+      "type": "@quran.ws/n8n-nodes-quran.quran",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        -100
+      ],
+      "parameters": {
+        "resource": "recitation",
+        "operation": "getClip",
+        "recitationCode": {
+          "__rl": true,
+          "mode": "list",
+          "value": "mishary-alafasy/r1"
+        },
+        "ayahs": "={{ $('Verify the quote').item.json.key }}",
+        "audioOptions": {
+          "download": true
+        }
+      }
+    },
+    {
+      "id": "97a56532-74d6-588f-949c-3f1b2e3c4ad6",
+      "name": "Send the image",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1540,
+        -300
+      ],
+      "parameters": {
+        "operation": "sendPhoto",
+        "binaryData": true,
+        "chatId": "@your_channel",
+        "additionalFields": {}
+      }
+    },
+    {
+      "id": "0020c6da-38c0-5384-87d6-1aca526babc1",
+      "name": "Send the text",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1760,
+        -300
+      ],
+      "parameters": {
+        "chatId": "@your_channel",
+        "text": "={{ $('Verify the quote').item.json.text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      }
+    },
+    {
+      "id": "99d07287-5ca7-5c68-b5e8-1727be228c4b",
+      "name": "Send the audio",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1760,
+        -100
+      ],
+      "parameters": {
+        "operation": "sendAudio",
+        "binaryData": true,
+        "chatId": "@your_channel",
+        "additionalFields": {}
+      }
+    },
+    {
+      "id": "dcf9fc86-1262-59e7-afd5-c4d4f65d541d",
+      "name": "Stop",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        120
+      ],
+      "parameters": {
+        "errorMessage": "=The quote is not exact, so nothing was published: {{ $json.key }}"
+      }
+    }
+  ],
+  "connections": {
+    "Every day at 7": {
+      "main": [
+        [
+          {
+            "node": "Choose the ayah",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose the ayah": {
+      "main": [
+        [
+          {
+            "node": "Write the post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the post": {
+      "main": [
+        [
+          {
+            "node": "Verify the quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify the quote": {
+      "main": [
+        [
+          {
+            "node": "Is it exact?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it exact?": {
+      "main": [
+        [
+          {
+            "node": "Get the image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the image": {
+      "main": [
+        [
+          {
+            "node": "Send the image",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get the audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send the image": {
+      "main": [
+        [
+          {
+            "node": "Send the text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the audio": {
+      "main": [
+        [
+          {
+            "node": "Send the audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
