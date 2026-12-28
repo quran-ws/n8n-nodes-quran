@@ -76,6 +76,18 @@ Other uses: a page or a juz each day for a khatmah, a bot that answers with sear
 
 The text and the mushaf artwork are those of the King Fahd Glorious Quran Printing Complex. The node sends each service only the values of your request. The Quranpedia API permits 300 requests a minute for each IP address.
 
+## Which package do I need?
+
+This node is for n8n. To write an app, use one of the others.
+
+| You want to | Package |
+| --- | --- |
+| use the Quran in an n8n workflow | [`@quran-ws/n8n-nodes-quran`](https://www.npmjs.com/package/@quran-ws/n8n-nodes-quran) |
+| read translations, tafsir and other content from an API | [`@quranpedia/api`](https://www.npmjs.com/package/@quranpedia/api) |
+| get the Quran text, or a JSON file of it, in seven riwayahs | [`@quran.ws/text`](https://www.npmjs.com/package/@quran.ws/text) |
+| play recitations, with the time of each ayah and word | [`@mp3quran/sdk`](https://www.npmjs.com/package/@mp3quran/sdk) |
+| show mushaf pages in a web app | [`@quran.ws/engine`](https://www.npmjs.com/package/@quran.ws/engine) |
+
 ## Compatibility
 
 n8n 2.x. It has no dependencies.
