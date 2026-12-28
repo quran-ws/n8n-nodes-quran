@@ -2,7 +2,7 @@
 
 The Quran in your n8n workflows: text, tafsir, translations, recitations, radio and mushaf images. It also checks that a Quran quote is exact before you publish it. Free, with no API key.
 
-[npm](https://www.npmjs.com/package/@quran.ws/n8n-nodes-quran) · [Examples](examples) · [Changelog](CHANGELOG.md)
+[npm](https://www.npmjs.com/package/@quran-ws/n8n-nodes-quran) · [Examples](examples) · [Changelog](CHANGELOG.md)
 
 <img src="https://png.quran.ws/api/v1/image/112/1-4.png?layout=fit&aspect=square&width=1080&background=%23ffffff" width="420" alt="Surah Al-Ikhlas, in the script of the printed Madinah mushaf">
 
@@ -13,7 +13,7 @@ The content comes from published sources through APIs. No language model writes 
 In n8n, open **Settings > Community nodes > Install** and enter:
 
 ```
-@quran.ws/n8n-nodes-quran
+@quran-ws/n8n-nodes-quran
 ```
 
 Then add the **Quran** node to a workflow. More: [install community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
@@ -75,6 +75,18 @@ Other uses: a page or a juz each day for a khatmah, a bot that answers with sear
 | Images | [quran-png](https://github.com/quran-ws/quran-png) |
 
 The text and the mushaf artwork are those of the King Fahd Glorious Quran Printing Complex. The node sends each service only the values of your request. The Quranpedia API permits 300 requests a minute for each IP address.
+
+## Which package do I need?
+
+This node is for n8n. To write an app, use one of the others.
+
+| You want to | Package |
+| --- | --- |
+| use the Quran in an n8n workflow | [`@quran-ws/n8n-nodes-quran`](https://www.npmjs.com/package/@quran-ws/n8n-nodes-quran) |
+| read translations, tafsir and other content from an API | [`@quranpedia/api`](https://www.npmjs.com/package/@quranpedia/api) |
+| get the Quran text, or a JSON file of it, in seven riwayahs | [`@quran.ws/text`](https://www.npmjs.com/package/@quran.ws/text) |
+| play recitations, with the time of each ayah and word | [`@mp3quran/sdk`](https://www.npmjs.com/package/@mp3quran/sdk) |
+| show mushaf pages in a web app | [`@quran.ws/engine`](https://www.npmjs.com/package/@quran.ws/engine) |
 
 ## Compatibility
 

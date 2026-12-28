@@ -136,3 +136,21 @@ test('each field belongs to operations that exist, and each operation has its fi
 	assert.deepEqual(fields('getPost'), ['ayahs', 'tafsirs', 'translations', 'ayahOptions']);
 	assert.deepEqual(fields('verify'), ['ayahs', 'text', 'ayahOptions']);
 });
+
+test('a reciter is found with the common spellings of the name', () => {
+	const { foldName } = require('../dist/nodes/Quran/quran.js');
+	for (const [name, typed] of [
+		['Mahmoud Khalil Al-Hussary', 'husary'],
+		['Mahmoud Khalil Al-Hussary', 'Al Hussary'],
+		['Mishary Alafasi', 'alafasy'],
+		['أحمد العجمي', 'احمد'],
+	]) {
+		for (const word of typed.split(' ')) assert.ok(foldName(name).includes(foldName(word)), typed);
+	}
+	assert.ok(!foldName('Mishary Alafasi').includes(foldName('husary')));
+});
+
+test('the package name has no dot: n8n takes the text before the first dot as the package', () => {
+	const { name } = require('../package.json');
+	assert.equal(`${name}.quran`.split('.')[0], name);
+});

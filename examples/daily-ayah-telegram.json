@@ -36,7 +36,7 @@
     {
       "id": "3fabd617-054c-5d24-8af5-05a9f6f84708",
       "name": "Write the post",
-      "type": "@quran.ws/n8n-nodes-quran.quran",
+      "type": "@quran-ws/n8n-nodes-quran.quran",
       "typeVersion": 1,
       "position": [
         660,
@@ -60,7 +60,7 @@
     {
       "id": "3ba45c8f-e69e-5e8e-9d9f-24001bd2a777",
       "name": "Verify the quote",
-      "type": "@quran.ws/n8n-nodes-quran.quran",
+      "type": "@quran-ws/n8n-nodes-quran.quran",
       "typeVersion": 1,
       "position": [
         880,
@@ -110,7 +110,7 @@
     {
       "id": "15745e74-6c08-56b7-b261-feb29fcd0590",
       "name": "Get the image",
-      "type": "@quran.ws/n8n-nodes-quran.quran",
+      "type": "@quran-ws/n8n-nodes-quran.quran",
       "typeVersion": 1,
       "position": [
         1320,
@@ -128,7 +128,7 @@
     {
       "id": "2be32da0-e297-5589-bc51-5b09cc87fede",
       "name": "Get the audio",
-      "type": "@quran.ws/n8n-nodes-quran.quran",
+      "type": "@quran-ws/n8n-nodes-quran.quran",
       "typeVersion": 1,
       "position": [
         1540,

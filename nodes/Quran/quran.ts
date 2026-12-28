@@ -68,3 +68,15 @@ export function matchAyah(text: string, ayah: string): Match {
 	}
 	return containsWords(lettersOnly(text), lettersOnly(ayah)) ? 'letters_only' : 'none';
 }
+
+/** The names of reciters have many spellings (Husary, Al-Hussary). Only for names, never for Quran text. */
+export const foldName = (name: string) =>
+	name
+		.toLowerCase()
+		.normalize('NFD')
+		.replace(/\p{M}/gu, '')
+		.replace(/[-'’ʿʾ]/g, '')
+		.replace(/ى/g, 'ي')
+		.replace(/ة/g, 'ه')
+		.replace(/y/g, 'i')
+		.replace(/(.)\1+/gu, '$1');
