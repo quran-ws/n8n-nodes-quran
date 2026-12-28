@@ -1,5 +1,5 @@
 {
-	"node": "@quran.ws/n8n-nodes-quran.quran",
+	"node": "@quran-ws/n8n-nodes-quran.quran",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Marketing & Content", "Miscellaneous"],
