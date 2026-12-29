@@ -10,7 +10,12 @@ The content comes from published sources through APIs. No language model writes 
 
 ## Install
 
-In n8n, open **Settings > Community nodes > Install** and enter:
+n8n verified this node, so you can install it on n8n Cloud and on your own server. An owner or an admin of the n8n instance does this one time:
+
+1. On the canvas, select **+** to open the nodes panel, then search for **Quran**.
+2. Under **More from the community**, select the node, then select **Install**.
+
+On your own server, you can also open **Settings > Community nodes > Install** and enter the package name:
 
 ```
 @quran-ws/n8n-nodes-quran
@@ -52,7 +57,7 @@ Schedule > choose the ayah > get the post > verify the quote
   not exact: stop with an error
 ```
 
-On n8n Cloud, you can install only the community nodes that n8n verified. Until this node is one of them, use [`examples/daily-ayah-standard-nodes.json`](examples/daily-ayah-standard-nodes.json): it does the same with HTTP Request nodes and needs no installation.
+If you cannot install the node, use [`examples/daily-ayah-standard-nodes.json`](examples/daily-ayah-standard-nodes.json): it does the same with HTTP Request nodes and needs no installation.
 
 Other uses: a page or a juz each day for a khatmah, a bot that answers with search and tafsir, a word of the Quran each day, or subtitles from the times of each ayah.
 
