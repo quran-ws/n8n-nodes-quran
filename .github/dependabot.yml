@@ -7,6 +7,10 @@ updates:
     groups:
       minor-and-patch:
         update-types: ['minor', 'patch']
+    # TypeScript 7 waits for typescript-eslint. Remove this rule when it supports 7.
+    ignore:
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: 'github-actions'
     directory: '/'
