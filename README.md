@@ -13,7 +13,7 @@ The content comes from published sources through APIs. No language model writes 
 n8n verified this node, so you can install it on n8n Cloud and on your own server. An owner or an admin of the n8n instance does this one time:
 
 1. On the canvas, select **+** to open the nodes panel, then search for **Quran**.
-2. Under **More from the community**, select the node, then select **Install**.
+2. Select the node with the verified badge, then select **Install node**.
 
 On your own server, you can also open **Settings > Community nodes > Install** and enter the package name:
 
